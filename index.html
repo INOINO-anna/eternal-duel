@@ -2,39 +2,73 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Eternal Duel: Legacy of the Abyss</title>
+<title>Eternal Duel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080B18">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Eternal Duel"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<style>#m{position:fixed;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;background:#080B18;color:#F5E9D0;font:18px/1.45 Georgia,serif;text-align:center}#m[hidden],#tip[hidden]{display:none}#m img{width:110px;border-radius:22px}#m progress{width:220px;accent-color:#D9AF62}#m input{width:min(320px,80vw);min-height:46px;font-size:16px;padding:6px 12px;background:#12152f;border:2px solid #D9AF62;color:inherit}#m button,#tip button{min-height:46px;padding:6px 26px;font:700 18px Georgia,serif;background:#D9AF62;border:0;color:#170d04}#m form{display:grid;gap:10px;justify-items:center}#tip{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:12px;align-items:center;padding:12px 14px;background:#1b1842;border:2px solid #D9AF62;color:#F5E9D0;font:16px/1.4 Georgia,serif}</style>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Eternal Duel"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-html,body{margin:0;height:100%;background:#080B18;overflow:hidden;overscroll-behavior:none;touch-action:none}
+[hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#080B18;overflow:hidden;overscroll-behavior:none}
 #safe{position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#080B18}
+iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#080B18;touch-action:none}
+#m{position:fixed;inset:0;z-index:5;overflow-y:auto;display:flex;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:#080B18;color:#F5E9D0;font:18px/1.4 Georgia,serif;text-align:center}
+.in{margin:auto;width:min(720px,100%);display:grid;gap:14px;justify-items:center}
+p{margin:0}#t{min-height:1.4em}progress{width:min(320px,80vw);accent-color:#D9AF62}
+fieldset{border:0;margin:0;padding:0;width:100%;min-width:0}legend{padding:0;margin:0 auto 10px;font-size:20px;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g{position:relative;display:block;padding:0;font:inherit;color:inherit;text-align:left;background:#12152f;border:2px solid #3c3f5e;cursor:pointer;overflow:hidden}
+.g[data-g=horror]{background:#1c080b}.g i{display:block;aspect-ratio:16/9;background:#0b0d1e center/cover;filter:brightness(.55) saturate(.7);transition:filter .2s}.g[data-g=horror] i{background-color:#12060a}
+.g span{display:block;padding:8px 12px 10px;line-height:1.25}.g b{display:block;font-size:20px}.g small{font-size:15px;opacity:.85}
+.g[aria-checked=true]{border-color:#D9AF62;box-shadow:0 0 0 2px #D9AF62}.g[data-g=horror][aria-checked=true]{border-color:#d8402c;box-shadow:0 0 0 2px #d8402c}.g[aria-checked=true] i{filter:none}
+input{width:min(420px,100%);min-height:46px;font-size:16px;padding:6px 12px;background:#12152f;border:2px solid #D9AF62;color:inherit}
+.go,#tip button{min-height:50px;padding:6px 40px;font:700 20px Georgia,serif;background:#D9AF62;border:0;color:#170d04;cursor:pointer}.horror .go{background:#c42a1c;color:#fff4ea}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#tip{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:6;display:flex;gap:12px;align-items:center;padding:12px 14px;background:#1b1842;border:2px solid #D9AF62;color:#F5E9D0;font:16px/1.4 Georgia,serif}#tip button{padding:4px 18px;font-size:17px}
+@media(max-height:480px){.in{gap:9px;width:min(620px,100%)}.g i{aspect-ratio:2.7}.g span{padding:5px 12px 7px}legend{margin-bottom:6px}#m{font-size:16px}.go{min-height:46px}}
 </style>
 </head>
-<body><div id="safe"></div><iframe id="g" title="Eternal Duel" allow="fullscreen; autoplay"></iframe>
+<body><div id="safe"></div><iframe id="g" title="Game" allow="fullscreen; autoplay" hidden></iframe>
+<main id="m"><form class="in" id="f">
+<fieldset id="pick"><legend>Thể loại</legend><div class="row" role="radiogroup" aria-label="Thể loại">
+<button type="button" class="g" role="radio" data-g="fantasy"><i></i><span><b>Kỳ ảo</b><small>Eternal Duel<br><em></em></small></span></button>
+<button type="button" class="g" role="radio" data-g="horror"><i></i><span><b>Kinh dị</b><small>Nightmare Arena<br><em></em></small></span></button></div></fieldset>
+<input id="k" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Chìa khóa" placeholder="Dán đường dẫn hoặc chìa khóa" hidden>
+<p id="t" role="status"></p><progress id="p" max="1" value="0" hidden></progress>
+<button class="go" id="go">Mở game</button></form></main>
+<div id="tip" hidden><span></span><button></button></div>
 <script>{
-// Điện thoại đang dọc (kể cả khi khóa hướng) thì xoay cả game 90 độ để luôn chơi ngang.
-const g=document.getElementById('g'),s=document.getElementById('safe');
-const fit=()=>{const c=getComputedStyle(s),t=parseFloat(c.paddingTop)||0,r=parseFloat(c.paddingRight)||0,b=parseFloat(c.paddingBottom)||0,l=parseFloat(c.paddingLeft)||0,W=innerWidth,H=innerHeight,w=W-l-r,h=H-t-b;
-const rot=H>W&&W<=600&&matchMedia('(pointer:coarse)').matches;
-g.style.width=(rot?h:w)+'px';g.style.height=(rot?w:H-t-(W>H?0:b))+'px';g.style.transform=rot?`translate(${W-r}px,${t}px) rotate(90deg)`:`translate(${l}px,${t}px)`;};
-fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));addEventListener('load',fit);
-}</script><div id="m"><img src="./icon-192.png" alt=""><p id="t">Đang mở Eternal Duel…</p><progress id="p" max="1" value="0"></progress><form id="f" hidden><input id="k" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Chìa khóa" placeholder="Dán đường dẫn hoặc chìa khóa"><button>Mở game</button></form></div>
-<div id="tip" hidden><span>Đã tải xong. Bấm Chia sẻ của Safari, chọn "Thêm vào MH chính", rồi mở game từ biểu tượng đó.</span><button>Ẩn</button></div>
-<script>{
-const $=i=>document.getElementById(i),S='eternal-duel-key',alone=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true;
-const pick=s=>(/[A-Za-z0-9_-]{43}/.exec(s.replace(/\s+/g,'').split(/#|%23/).pop()||'')||[''])[0],read=()=>{try{return localStorage.getItem(S)||''}catch{return ''}},keep=k=>{try{localStorage.setItem(S,k)}catch{}};
-const ask=t=>{$('t').textContent=t;$('p').hidden=true;$('f').hidden=false;};
-let data=null;
-const load=async()=>{if(data)return data;const r=await fetch('./game.bin');if(!r.ok)throw new Error('net');const n=+r.headers.get('content-length')||15347649;const rd=r.body.getReader(),out=new Uint8Array(15347649);let g=0;for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,g);g+=value.length;$('p').value=g/n;}if(g!==15347649)throw new Error('net');return data=out;};
-const open=async k=>{$('f').hidden=true;$('p').hidden=false;$('t').textContent='Đang mở Eternal Duel…';let b;try{b=await load();}catch{$('p').hidden=true;$('t').textContent='Chưa tải được game. Kiểm tra mạng rồi mở lại.';return;}
-let html;try{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),c=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);html=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},c,b.slice(12));}catch{ask('Chìa khóa không đúng. Dán lại đường dẫn của bạn.');return;}
-keep(k);data=null;const g=$('g');g.onload=()=>{$('m').hidden=true;if(!alone&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1)$('tip').hidden=false;};g.src=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));};
-$('f').onsubmit=e=>{e.preventDefault();const k=pick($('k').value);k?open(k):ask('Đoạn vừa dán chưa có chìa khóa. Chìa khóa là 43 ký tự nằm sau dấu # trong đường dẫn.');};$('tip').querySelector('button').onclick=()=>{$('tip').hidden=true;};
-const go=()=>{const k=pick(location.hash)||read();k?open(k):ask('Game này đã khóa. Dán đường dẫn của bạn để mở.');};addEventListener('hashchange',()=>pick(location.hash)&&location.reload());
-if('serviceWorker' in navigator&&navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{const t=$('tip'),b=t.querySelector('button');t.querySelector('span').textContent='Có bản cập nhật. Đang chơi dở thì lưu trận trước, rồi bấm Cập nhật.';b.textContent='Cập nhật';b.onclick=()=>location.reload();t.hidden=false;},{once:true});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>new Promise(r=>{if(navigator.serviceWorker.controller)r();else{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});setTimeout(r,3000);}})).catch(()=>{}).then(go);else go();
+const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:16261063,name:'Nightmare Arena',bg:'#0A0607'}};
+// Điện thoại đang dọc (kể cả khi khóa hướng) thì xoay cả game để luôn chơi ngang.
+const fit=()=>{const c=getComputedStyle(safe),n=x=>parseFloat(x)||0,t=n(c.paddingTop),r=n(c.paddingRight),b=n(c.paddingBottom),l=n(c.paddingLeft),W=innerWidth,H=innerHeight,w=W-l-r,h=H-t-b,rot=H>W&&W<=600&&matchMedia('(pointer:coarse)').matches;frame.style.width=(rot?h:w)+'px';frame.style.height=(rot?w:H-t-(W>H?0:b))+'px';frame.style.transform=rot?`translate(${W-r}px,${t}px) rotate(90deg)`:`translate(${l}px,${t}px)`;};
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);}catch{return '';}};
+const pick=s=>(/[A-Za-z0-9_-]{43}/.exec(s.replace(/\s+/g,'').split(/#|%23/).pop()||'')||[''])[0];
+const alone=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true;
+let key=pick(location.hash)||LS('eternal-duel-key'),cur=G[LS('duel-genre')]?LS('duel-genre'):'fantasy',busy=false,url='',watch=0;
+const dec=async(k,b)=>{const raw=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),c=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},c,b.slice(12));};
+const say=t=>{$('t').textContent=t;};
+const paint=()=>{for(const b of document.querySelectorAll('.g'))b.setAttribute('aria-checked',b.dataset.g===cur);$('m').classList.toggle('horror',cur==='horror');};
+const state=async()=>{for(const b of document.querySelectorAll('.g')){let on=false;try{on=!!await caches.match(new URL(G[b.dataset.g].bin,location).href);}catch{}b.querySelector('em').textContent=on?'Đã tải về máy':`Tải lần đầu ${Math.round(G[b.dataset.g].size/1e6)} MB`;}};
+const covers=async()=>{if(!key)return;try{const r=await fetch('./covers.bin'),j=JSON.parse(new TextDecoder().decode(await dec(key,new Uint8Array(await r.arrayBuffer()))));for(const b of document.querySelectorAll('.g'))b.querySelector('i').style.backgroundImage=`url(${j[b.dataset.g]})`;}catch{}};
+const ask=t=>{key='';$('k').hidden=false;say(t);};
+const load=async g=>{const r=await fetch('./'+g.bin);if(!r.ok)throw 0;const rd=r.body.getReader(),out=new Uint8Array(g.size);let n=0;for(;;){const{done,value}=await rd.read();if(done)break;out.set(value,n);n+=value.length;$('p').value=n/g.size;}if(n!==g.size)throw 0;return out;};
+const home=()=>{clearInterval(watch);frame.hidden=true;frame.src='about:blank';if(url)URL.revokeObjectURL(url);url='';document.body.style.background='';$('m').hidden=false;say('');void state();};
+// Thêm nút quay lại chọn thể loại vào menu chính của game đang mở.
+const back=()=>{try{const d=frame.contentDocument,nav=d&&d.querySelector('.menu nav');if(!nav||nav.querySelector('[data-genre]'))return;const b=d.createElement('button');b.className='mbtn';b.dataset.genre='1';const s=d.createElement('span');s.textContent='Thể loại';if(cur==='fantasy')s.style.fontFamily='Alegreya,serif';const q=d.createElement('small');q.textContent='Đổi sang game khác';b.append(s,q);b.onclick=()=>setTimeout(home,60);nav.append(b);}catch{}};
+const start=async()=>{if(busy)return;const v=pick($('k').value);if(!key&&v)key=v;if(!key){ask($('k').value?'Đoạn vừa dán chưa có chìa khóa. Chìa khóa là 43 ký tự nằm sau dấu # trong đường dẫn.':'Game này đã khóa. Dán đường dẫn của bạn để mở.');return;}
+const g=G[cur];LS('duel-genre',cur);busy=true;$('go').disabled=true;$('k').hidden=true;$('p').hidden=false;$('p').value=0;say(`Đang mở ${g.name}…`);
+const end=()=>{busy=false;$('go').disabled=false;$('p').hidden=true;};let b;try{b=await load(g);}catch{end();say('Chưa tải được game. Kiểm tra mạng rồi bấm lại.');return;}
+let html;try{html=await dec(key,b);}catch{end();ask('Chìa khóa không đúng. Dán lại đường dẫn của bạn.');return;}
+LS('eternal-duel-key',key);b=null;url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));html=null;document.body.style.background=frame.style.background=g.bg;frame.title=g.name;frame.hidden=false;fit();
+frame.onload=()=>{if(!url)return;end();say('');$('m').hidden=true;watch=setInterval(back,400);frame.focus();if(!alone&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&!LS('duel-tip')){LS('duel-tip','1');tip('Muốn chơi toàn màn hình: bấm Chia sẻ của Safari, chọn "Thêm vào MH chính", rồi mở từ biểu tượng.','Ẩn',()=>{$('tip').hidden=true;});}};frame.src=url;};
+const tip=(t,b,f)=>{const e=$('tip');e.querySelector('span').textContent=t;e.querySelector('button').textContent=b;e.querySelector('button').onclick=f;e.hidden=false;};
+for(const b of document.querySelectorAll('.g'))b.onclick=()=>{if(busy)return;cur=b.dataset.g;LS('duel-genre',cur);paint();};
+document.querySelector('.row').onkeydown=e=>{if(!/^Arrow/.test(e.key)||busy)return;e.preventDefault();cur=cur==='fantasy'?'horror':'fantasy';paint();document.querySelector(`[data-g=${cur}]`).focus();};
+$('f').onsubmit=e=>{e.preventDefault();void start();};
+addEventListener('hashchange',()=>pick(location.hash)&&location.reload());
+paint();void state();if(!key)ask('Game này đã khóa. Dán đường dẫn của bạn để mở.');void covers();$('k').onchange=()=>{const v=pick($('k').value);if(v){key=v;void covers();key='';}};
+if('serviceWorker' in navigator){if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if($('m').hidden)tip('Có bản cập nhật. Đang chơi dở thì lưu trận trước, rồi bấm Cập nhật.','Cập nhật',()=>location.reload());else if(!busy)location.reload();},{once:true});navigator.serviceWorker.register('./sw.js').catch(()=>{});}
 }</script></body>
 </html>

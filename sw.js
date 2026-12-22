@@ -1,4 +1,6 @@
-const C='eternal-duel-b505c89adb',F=["./","./index.html","./game.bin","./icon-180.png","./icon-192.png"];
-addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.filter(f=>f!=='./game.bin').map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('eternal-duel-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(C).then(async c=>{const h=await c.match(e.request,{ignoreSearch:true});if(h)return h;const r=await fetch(e.request,{cache:'no-cache'});if(r.ok&&F.some(f=>new URL(f,location).href===e.request.url))e.waitUntil(c.put(e.request,r.clone()).catch(()=>{}));return r;}))});
+const C='eternal-duel-a315fb57fd',S={'game.bin':15347649,'horror.bin':16261063,'covers.bin':137611},F=['./','./index.html','./covers.bin','./icon-180.png','./icon-192.png'];
+const abs=f=>new URL(f,location).href;
+addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
+// Giữ lại game đã tải nếu dung lượng khớp, rồi mới xóa kho cũ.
+addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open(C);for(const k of await caches.keys()){if(k===C||!k.startsWith('eternal-duel-'))continue;const o=await caches.open(k);for(const f of ['game.bin','horror.bin']){if(await c.match(abs(f)))continue;const r=await o.match(abs(f));if(r&&(await r.clone().blob()).size===S[f])await c.put(abs(f),r);}await caches.delete(k);}await clients.claim();})()));
+addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(C).then(async c=>{const h=await c.match(e.request,{ignoreSearch:true});if(h)return h;const r=await fetch(e.request,{cache:'no-cache'});if(r.ok&&[...F,...Object.keys(S)].some(f=>abs(f)===e.request.url))e.waitUntil(c.put(e.request,r.clone()).catch(()=>{}));return r;}))});
