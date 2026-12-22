@@ -1,4 +1,4 @@
-const C='eternal-duel-4c00e6388f',F=["./","./index.html","./game.bin","./icon-180.png","./icon-192.png"];
+const C='eternal-duel-fb085fbbdb',F=["./","./index.html","./game.bin","./icon-180.png","./icon-192.png"];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.filter(f=>f!=='./game.bin').map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('eternal-duel-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(C).then(async c=>{const h=await c.match(e.request,{ignoreSearch:true});if(h)return h;const r=await fetch(e.request);if(r.ok&&F.some(f=>new URL(f,location).href===e.request.url))e.waitUntil(c.put(e.request,r.clone()).catch(()=>{}));return r;}))});
+addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(C).then(async c=>{const h=await c.match(e.request,{ignoreSearch:true});if(h)return h;const r=await fetch(e.request,{cache:'no-cache'});if(r.ok&&F.some(f=>new URL(f,location).href===e.request.url))e.waitUntil(c.put(e.request,r.clone()).catch(()=>{}));return r;}))});
