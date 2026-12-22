@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <button class="go" id="go">Mở game</button></form></main>
 <div id="tip" hidden><span></span><button></button></div>
 <script>{
-const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:14275564,name:'Nightmare Arena',bg:'#0A0607',pack:true}};
+const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:14279944,name:'Nightmare Arena',bg:'#0A0607',pack:true}};
 // Điện thoại đang dọc (kể cả khi khóa hướng) thì xoay cả game để luôn chơi ngang.
 const fit=()=>{const c=getComputedStyle(safe),n=x=>parseFloat(x)||0,t=n(c.paddingTop),r=n(c.paddingRight),b=n(c.paddingBottom),l=n(c.paddingLeft),W=innerWidth,H=innerHeight,w=W-l-r,h=H-t-b,rot=H>W&&W<=600&&matchMedia('(pointer:coarse)').matches;frame.style.width=(rot?h:w)+'px';frame.style.height=(rot?w:H-t-(W>H?0:b))+'px';frame.style.transform=rot?`translate(${W-r}px,${t}px) rotate(90deg)`:`translate(${l}px,${t}px)`;};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
