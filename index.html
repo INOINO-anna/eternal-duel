@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <button class="go" id="go">Mở game</button></form></main>
 <div id="tip" hidden><span></span><button></button></div>
 <script>{
-const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:14310946,name:'Nightmare Arena',bg:'#0A0607',pack:true,full:true}};
+const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:17561284,name:'Nightmare Arena',bg:'#0A0607',pack:true,full:true}};
 // Tràn màn hình: chỉ chừa phía có tai thỏ. Nằm ngang thật: iPhone báo vùng chừa ở cả hai bên dù tai thỏ chỉ ở một bên.
 // Khóa hướng dọc: iOS cắt một dải cuối màn hình rộng bằng vùng tai thỏ, không vẽ vào được (WebKit bug 313800), nên khung dừng ở innerHeight và hai bên tự cân nhau.
 const wide=(rot,t,r,b,l,W,H)=>{const o=window.orientation??(window.screen.orientation?.angle||0),S=frame.style;let el=6,er=6,et=4;if(rot){const gap=Math.max(0,screen.height-H);S.width=H-t-Math.max(0,b-gap)+'px';}else if(W>H&&l>20&&r>20&&(Math.abs(o)===90||o===270)){if(o===90){S.width=W-l+'px';er=22;et=10;}else{S.width=W-r+'px';S.transform=`translate(0px,${t}px)`;el=18;}}
