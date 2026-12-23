@@ -1,4 +1,4 @@
-const C='eternal-duel-45544d9f3b',S={'game.bin':15347649,'horror.bin':14279944,'covers.bin':137611},F=['./','./index.html','./covers.bin','./icon-180.png','./icon-192.png'];
+const C='eternal-duel-b2e030ebbc',S={'game.bin':15347649,'horror.bin':14310395,'covers.bin':137611},F=['./','./index.html','./covers.bin','./icon-180.png','./icon-192.png'];
 const abs=f=>new URL(f,location).href;
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 // Giữ lại game đã tải nếu dung lượng khớp, rồi mới xóa kho cũ.
