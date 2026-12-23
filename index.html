@@ -11,7 +11,7 @@
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#080B18;overflow:hidden;overscroll-behavior:none}
-#safe{position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#lv{position:fixed;left:0;top:0;width:100vw;height:100vh;visibility:hidden;pointer-events:none}#safe{position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#080B18;touch-action:none}
 #m{position:fixed;inset:0;z-index:5;overflow-y:auto;display:flex;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:#080B18;color:#F5E9D0;font:18px/1.4 Georgia,serif;text-align:center}
 .in{margin:auto;width:min(720px,100%);display:grid;gap:14px;justify-items:center}
@@ -29,7 +29,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @media(max-height:480px){.in{gap:9px;width:min(620px,100%)}.g i{aspect-ratio:2.7}.g span{padding:5px 12px 7px}legend{margin-bottom:6px}#m{font-size:16px}.go{min-height:46px}}
 </style>
 </head>
-<body><div id="safe"></div><iframe id="g" title="Game" allow="fullscreen; autoplay" hidden></iframe>
+<body><div id="safe"></div><div id="lv"></div><iframe id="g" title="Game" allow="fullscreen; autoplay" hidden></iframe>
 <main id="m"><form class="in" id="f">
 <fieldset id="pick"><legend>Thể loại</legend><div class="row" role="radiogroup" aria-label="Thể loại">
 <button type="button" class="g" role="radio" data-g="fantasy"><i></i><span><b>Kỳ ảo</b><small>Eternal Duel<br><em></em></small></span></button>
@@ -39,9 +39,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <button class="go" id="go">Mở game</button></form></main>
 <div id="tip" hidden><span></span><button></button></div>
 <script>{
-const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:14310395,name:'Nightmare Arena',bg:'#0A0607',pack:true}};
+const $=i=>document.getElementById(i),frame=$('g'),safe=$('safe'),G={fantasy:{bin:'game.bin',size:15347649,name:'Eternal Duel',bg:'#080B18'},horror:{bin:'horror.bin',size:14310946,name:'Nightmare Arena',bg:'#0A0607',pack:true,full:true}};
+// Tràn màn hình: chỉ chừa phía có tai thỏ. iPhone nằm ngang báo vùng chừa ở cả hai bên dù tai thỏ chỉ ở một bên,
+// và có lúc báo cạnh dài ngắn hơn thật; phần chênh đó vẫn vẽ nền nhưng nút bấm nằm trong vùng chắc chắn thấy được.
+const wide=(rot,t,r,b,l,W,H)=>{const real=v=>alone&&/iP(hone|od)/.test(navigator.userAgent)?Math.max(v,screen.width,screen.height):v,o=window.orientation??(window.screen.orientation?.angle||0),S=frame.style;let el=6,er=6,et=4;if(rot){const L=real(H),sure=Math.max(H,safe.offsetHeight,$('lv').offsetHeight);S.width=L-t+'px';er=22+Math.max(0,L-sure);et=10;}else if(W>H&&l>20&&r>20&&(Math.abs(o)===90||o===270)){const L=real(W);if(o===90){S.width=L-l+'px';er=22+Math.max(0,L-Math.max(W,$('lv').offsetWidth));et=10;}else{S.width=W-r+'px';S.transform=`translate(0px,${t}px)`;el=18;}}
+try{const d=frame.contentDocument.documentElement.style;d.setProperty('--el',el+'px');d.setProperty('--er',er+'px');d.setProperty('--et',et+'px');}catch{}};
 // Điện thoại đang dọc (kể cả khi khóa hướng) thì xoay cả game để luôn chơi ngang.
-const fit=()=>{const c=getComputedStyle(safe),n=x=>parseFloat(x)||0,t=n(c.paddingTop),r=n(c.paddingRight),b=n(c.paddingBottom),l=n(c.paddingLeft),W=innerWidth,H=innerHeight,w=W-l-r,h=H-t-b,rot=H>W&&W<=600&&matchMedia('(pointer:coarse)').matches;frame.style.width=(rot?h:w)+'px';frame.style.height=(rot?w:H-t-(W>H?0:b))+'px';frame.style.transform=rot?`translate(${W-r}px,${t}px) rotate(90deg)`:`translate(${l}px,${t}px)`;};
+const fit=()=>{const c=getComputedStyle(safe),n=x=>parseFloat(x)||0,t=n(c.paddingTop),r=n(c.paddingRight),b=n(c.paddingBottom),l=n(c.paddingLeft),W=innerWidth,H=innerHeight,g=!frame.hidden&&G[cur].full,w=W-l-r,h=H-t-b,rot=H>W&&W<=600&&matchMedia('(pointer:coarse)').matches;frame.style.width=(rot?h:w)+'px';frame.style.height=(rot?w:H-t-(W>H?0:b))+'px';frame.style.transform=rot?`translate(${W-r}px,${t}px) rotate(90deg)`:`translate(${l}px,${t}px)`;if(g)wide(rot,t,r,b,l,W,H);};
 fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);}catch{return '';}};
 const pick=s=>(/[A-Za-z0-9_-]{43}/.exec(s.replace(/\s+/g,'').split(/#|%23/).pop()||'')||[''])[0];
@@ -69,7 +73,7 @@ const g=G[cur];LS('duel-genre',cur);busy=true;$('go').disabled=true;$('k').hidde
 const end=()=>{busy=false;$('go').disabled=false;$('p').hidden=true;};let b;try{b=await load(g);}catch{end();say('Chưa tải được game. Kiểm tra mạng rồi bấm lại.');return;}
 let html;try{html=await dec(key,b);}catch{end();ask('Chìa khóa không đúng. Dán lại đường dẫn của bạn.');return;}
 LS('eternal-duel-key',key);b=null;if(g.pack){const n=new DataView(html).getUint32(0,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(html,4,n))),o=4+n,all=new Blob([html]),F={};for(const k in j.files){const[a,l,t]=j.files[k];F[k]=all.slice(o+a,o+a+l,t);}window.NA_FILES=F;url=URL.createObjectURL(all.slice(o,o+j.html[1],'text/html;charset=utf-8'));}else url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));html=null;document.body.style.background=frame.style.background=g.bg;frame.title=g.name;frame.hidden=false;fit();
-frame.onload=()=>{if(!url)return;end();say('');$('m').hidden=true;if(!g.pack)lighten();pulse();let k=0;watch=setInterval(()=>{back();if(++k%5===0)pulse();},400);frame.focus();if(!alone&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&!LS('duel-tip')){LS('duel-tip','1');tip('Muốn chơi toàn màn hình: bấm Chia sẻ của Safari, chọn "Thêm vào MH chính", rồi mở từ biểu tượng.','Ẩn',()=>{$('tip').hidden=true;});}};frame.src=url;};
+frame.onload=()=>{if(!url)return;fit();end();say('');$('m').hidden=true;if(!g.pack)lighten();pulse();let k=0;watch=setInterval(()=>{back();if(++k%5===0)pulse();},400);frame.focus();if(!alone&&/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&!LS('duel-tip')){LS('duel-tip','1');tip('Muốn chơi toàn màn hình: bấm Chia sẻ của Safari, chọn "Thêm vào MH chính", rồi mở từ biểu tượng.','Ẩn',()=>{$('tip').hidden=true;});}};frame.src=url;};
 const tip=(t,b,f)=>{const e=$('tip');e.querySelector('span').textContent=t;e.querySelector('button').textContent=b;e.querySelector('button').onclick=f;e.hidden=false;};
 for(const b of document.querySelectorAll('.g'))b.onclick=()=>{if(busy)return;cur=b.dataset.g;LS('duel-genre',cur);paint();};
 document.querySelector('.row').onkeydown=e=>{if(!/^Arrow/.test(e.key)||busy)return;e.preventDefault();cur=cur==='fantasy'?'horror':'fantasy';paint();document.querySelector(`[data-g=${cur}]`).focus();};
